@@ -1,26 +1,149 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>老板AI助理 v5</title>
-<style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6f8;color:#17212b;padding-bottom:150px}header{position:sticky;top:0;background:#123c2b;color:#fff;padding:16px}h1{font-size:21px;margin:0}header p{margin:5px 0 0;opacity:.85;font-size:14px}main{padding:14px;max-width:560px;margin:auto}.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button,.chip{flex:1;border:1px solid #cbd5dd;background:#fff;border-radius:999px;padding:11px;font-size:16px}.tabs .on{background:#16794c;color:#fff;border-color:#16794c}.card{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 10px #0001}.big{font-size:19px;line-height:1.65}.num{color:#c0392b;font-weight:700}.good{color:#16794c;font-weight:700}h2{font-size:17px;margin:0 0 10px}.row{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid #edf0f2}.row:first-of-type{border:0}.row div{flex:1;line-height:1.5}.done{opacity:.45;text-decoration:line-through}.act{border:0;background:#e8f4ee;color:#11633f;border-radius:10px;padding:10px 12px;font-size:15px;white-space:nowrap}.warn{border-left:5px solid #e67e22}.click{cursor:pointer;text-decoration:underline dotted}.chatbar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;padding:10px}.chatbar .in{display:flex;gap:8px;max-width:560px;margin:auto}input{flex:1;font-size:17px;padding:13px;border:1px solid #ccc;border-radius:12px;min-width:0}.send{background:#16794c;color:#fff;border:0;border-radius:12px;padding:0 20px;font-size:16px}#answer{max-width:560px;margin:0 auto 8px;background:#eef7f2;border-radius:12px;padding:10px 12px;line-height:1.55;display:none}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.chip{flex:none;padding:7px 11px;font-size:14px}dialog{border:0;border-radius:16px;width:min(92vw,480px);padding:20px;line-height:1.7}dialog::backdrop{background:#0007}table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #eee;text-align:left}.copy{width:100%;background:#123c2b;color:#fff;border:0;border-radius:12px;padding:14px;font-size:16px}</style></head><body>
-<header><h1>老板 AI 助理</h1><p id="date">今日简报 · 打开就能看，不用翻表</p></header><main>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>老板AI助理 v6 · 经营驾驶舱</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(1200px 600px at 80% -10%,#1d3a5f 0,#0b1220 55%);background-color:#0b1220;color:#e8eef7;padding-bottom:170px;min-height:100vh}
+header{position:sticky;top:0;z-index:5;background:rgba(11,18,32,.88);backdrop-filter:blur(10px);padding:16px;border-bottom:1px solid #ffffff14}
+h1{font-size:21px;margin:0;letter-spacing:.5px}h1 span{color:#5eead4}
+header p{margin:5px 0 0;opacity:.75;font-size:13px}
+main{padding:14px;max-width:560px;margin:auto}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;border:1px solid #ffffff22;background:#ffffff0d;color:#cbd5e1;border-radius:999px;padding:11px;font-size:16px}
+.tabs .on{background:linear-gradient(90deg,#0d9488,#2563eb);color:#fff;border-color:transparent}
+.card{background:linear-gradient(160deg,#ffffff12,#ffffff06);border:1px solid #ffffff1a;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 8px 30px #0006}
+h2{font-size:16px;margin:0 0 12px;color:#f1f5f9}h2 small{color:#94a3b8;font-weight:400}
+.big{font-size:18px;line-height:1.7}.num{color:#fda4af;font-weight:700}.good{color:#5eead4;font-weight:700}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:#ffffff0a;border:1px solid #ffffff14;border-radius:14px;padding:13px}
+.kpi .t{font-size:13px;color:#94a3b8}.kpi .v{font-size:24px;font-weight:800;margin:4px 0 2px}
+.kpi .d{font-size:13px}.up{color:#5eead4}.down{color:#fda4af}
+.bars{display:flex;align-items:flex-end;gap:6px;height:84px;margin-top:14px}
+.bars i{flex:1;border-radius:5px 5px 0 0;background:linear-gradient(180deg,#38bdf8,#2563eb);min-height:8px}
+.bars i.hot{background:linear-gradient(180deg,#5eead4,#0d9488)}
+.barlab{display:flex;gap:6px;font-size:11px;color:#94a3b8;margin-top:5px}.barlab span{flex:1;text-align:center}
+.row{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid #ffffff12}
+.row:first-of-type{border:0}.row div{flex:1;line-height:1.55}
+.tag{font-size:12px;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.red{background:#fb718533;color:#fda4af}.amber{background:#f59e0b33;color:#fcd34d}.blue{background:#38bdf833;color:#7dd3fc}
+.done{opacity:.4;text-decoration:line-through}
+.act{border:1px solid #5eead455;background:#5eead41a;color:#5eead4;border-radius:10px;padding:9px 12px;font-size:14px;white-space:nowrap}
+.debt{margin:11px 0}.debt .top{display:flex;justify-content:space-between;font-size:15px}
+.debt .bar{height:9px;background:#ffffff14;border-radius:99px;margin-top:6px;overflow:hidden}
+.debt .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#f59e0b,#fb7185)}
+.debt small{color:#94a3b8}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.chip{border:1px solid #ffffff22;background:#ffffff0d;color:#e2e8f0;border-radius:999px;padding:8px 12px;font-size:14px}
+.copy{width:100%;background:linear-gradient(90deg,#0d9488,#2563eb);color:#fff;border:0;border-radius:12px;padding:14px;font-size:16px;margin-top:12px}
+.click{cursor:pointer;text-decoration:underline dotted}
+.chatbar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(11,18,32,.94);backdrop-filter:blur(10px);border-top:1px solid #ffffff1a;padding:10px}
+.chatbar .in{display:flex;gap:8px;max-width:560px;margin:auto}
+input{flex:1;font-size:17px;padding:13px;border:1px solid #ffffff2a;border-radius:12px;min-width:0;background:#ffffff0d;color:#fff}
+.send{background:linear-gradient(90deg,#0d9488,#2563eb);color:#fff;border:0;border-radius:12px;padding:0 22px;font-size:16px}
+#answer{max-width:560px;margin:0 auto 8px;background:#123043;border:1px solid #38bdf844;border-radius:14px;padding:12px 14px;line-height:1.6;display:none;max-height:38vh;overflow:auto}
+dialog{border:1px solid #ffffff2a;background:#101b2e;color:#e8eef7;border-radius:16px;width:min(92vw,480px);padding:20px;line-height:1.7}
+dialog::backdrop{background:#000a}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #ffffff18;text-align:left}
+.foot{text-align:center;color:#64748b;font-size:12px;margin:18px 0 4px}
+</style></head><body>
+<header><h1>老板 <span>AI</span> 助理 <span style="font-size:13px;color:#94a3b8">v6</span></h1><p id="date">经营驾驶舱 · 打开就能看，不用翻表</p></header>
+<main>
 <div class="tabs"><button data-d="today" class="on">今天</button><button data-d="yesterday">昨天</button><button data-d="month">本月</button></div>
-<section class="card"><h2>一句话简报</h2><div class="big" id="brief"></div><p>点带下划线的数字可看明细。</p><button class="copy" id="copy">一键复制简报（发微信群）</button></section>
-<section class="card warn"><h2>主动预警 · <span id="left"></span> 条待处理</h2><div id="todos"></div></section>
-<section class="card"><h2>随口问</h2><div class="chips"><button class="chip q">这周卖了多少</button><button class="chip q">谁欠最多</button><button class="chip q">哪单最急</button></div></section>
+
+<section class="card"><h2>经营驾驶舱 <small id="kpit"></small></h2>
+<div class="kpis" id="kpis"></div>
+<div class="bars" id="bars"></div><div class="barlab" id="barlab"></div>
+</section>
+
+<section class="card"><h2>一句话简报</h2><div class="big" id="brief"></div>
+<p style="color:#94a3b8;font-size:13px">点带下划线的数字可看明细。</p>
+<button class="copy" id="copy">一键复制简报（发微信群）</button></section>
+
+<section class="card"><h2>AI 预警中心 · <span id="left"></span> 条待处理</h2><div id="todos"></div></section>
+
+<section class="card"><h2>欠款榜 <small>应收合计 218 万 · 超期 96 万</small></h2><div id="debts"></div></section>
+
+<section class="card"><h2>随口问 AI</h2>
+<div class="chips">
+<button class="chip q">这周卖了多少</button><button class="chip q">谁欠最多</button>
+<button class="chip q">哪单最急</button><button class="chip q">哪个客户掉最多</button>
+<button class="chip q">下月能补回来吗</button><button class="chip q">今天先干什么</button>
+</div></section>
+<div class="foot">演示数据 · 正式版接工厂订单/发货/回款数据自动生成</div>
 </main>
-<div class="chatbar"><div id="answer"></div><div class="in"><input id="ask" placeholder="问一句，如：恒达这单为什么拖"><button class="send" id="send">发送</button></div></div>
-<dialog id="dlg"><h2>本月少卖 12% 明细</h2><table><tr><th></th><th>上月</th><th>本月</th></tr><tr><td>恒达</td><td>86万</td><td>61万</td></tr><tr><td>明远</td><td>54万</td><td>52万</td></tr><tr><td>产品A</td><td>72万</td><td>58万</td></tr><tr><td>产品B</td><td>49万</td><td>47万</td></tr></table><p>主要掉在恒达和产品A，先问恒达是减产还是转单。</p><button class="copy" onclick="dlg.close()">知道了</button></dialog>
+
+<div class="chatbar"><div id="answer"></div><div class="in">
+<input id="ask" placeholder="问一句，如：恒达这单为什么拖">
+<button class="send" id="send">发送</button></div></div>
+
+<dialog id="dlg"><h2>本月少卖 12% 明细</h2>
+<table><tr><th></th><th>上月</th><th>本月</th></tr>
+<tr><td>恒达</td><td>86万</td><td>61万</td></tr>
+<tr><td>明远</td><td>54万</td><td>52万</td></tr>
+<tr><td>产品A</td><td>72万</td><td>58万</td></tr>
+<tr><td>产品B</td><td>49万</td><td>47万</td></tr></table>
+<p>主要掉在恒达和产品A，先问恒达是减产还是转单。</p>
+<button class="copy" onclick="dlg.close()">知道了</button></dialog>
+
 <script>
-const briefs={today:`昨天发货 <b>128万</b>，回款 <b class="good">96万</b>；本月少卖 <span class="num click" onclick="dlg.showModal()">12%</span>，主要是恒达少下单。今天先催恒达回款 <b class="num">42万</b>，再盯明远那单，交期只剩 2 天。`,yesterday:`昨天发货 <b>112万</b>，回款 <b class="good">88万</b>；新增订单 9 单，恒达仍未回款 <b class="num">42万</b>。`,month:`本月累计发货 <b>2,146万</b>，回款 <b class="good">1,832万</b>；少卖 <span class="num click" onclick="dlg.showModal()">12%</span>，先补恒达这一块。`};
-let cur='today';const $=id=>document.getElementById(id);
-function showBrief(){$('brief').innerHTML=briefs[cur];$('date').textContent={today:'今日简报 · 打开就能看，不用翻表',yesterday:'昨日简报',month:'本月简报'}[cur]}
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cur=b.dataset.d;showBrief()});showBrief();
-const items=[['交期风险','明远订单只剩 2 天，车间还差最后一道工序。建议：今天下午确认能否提前半天出货。','明远这单为什么可能拖？'],['回款超期','恒达欠 42 万，已超期 9 天。建议：先打电话确认付款日，再发对账单。','恒达这单为什么拖？'],['异常变化','恒达本月下单从 86 万降到 61 万。建议：问清是减产还是转给同行。','哪个客户掉得最多？']];
-let done={};try{done=JSON.parse(localStorage.getItem('bossv5')||'{}')}catch(e){done={}}
-function render(){$('todos').innerHTML=items.map((x,i)=>`<div class="row"><div class="${done[i]?'done':''}"><b>${x[0]}</b><br><span class="click" data-q="${x[2]}">${x[1]}</span>${done[i]?`<br><small>已处理 ${done[i]}</small>`:''}</div><button class="act" data-i="${i}">${done[i]?'已处理 ✓':'已处理'}</button></div>`).join('');$('left').textContent=items.length-Object.keys(done).length;
-document.querySelectorAll('.act').forEach(b=>b.onclick=()=>{let i=b.dataset.i;done[i]?delete done[i]:done[i]=new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});try{localStorage.setItem('bossv5',JSON.stringify(done))}catch(e){}render()});
-document.querySelectorAll('[data-q]').forEach(e=>e.onclick=()=>{$('ask').value=e.dataset.q;$('ask').focus()})}render();
-function answer(q){let a='我先按演示数据答：';if(q.includes('欠')||q.includes('恒达'))a='恒达欠得最多，42 万，超期 9 天。建议今天先确认付款日。';else if(q.includes('急')||q.includes('明远')||q.includes('拖'))a='明远那单最急，交期剩 2 天，卡在最后一道工序。建议下午盯车间确认。';else if(q.includes('卖')||q.includes('掉'))a='这周卖了 486 万；本月少卖 12%，恒达掉得最多，从 86 万降到 61 万。';else a+='这周卖了 486 万，回款 371 万，最急的是明远那单。';
-$('answer').style.display='block';$('answer').innerHTML=a+'<div class="chips"><button class="chip q">哪个客户掉最多</button><button class="chip q">下月能补回来吗</button><button class="chip q">谁欠最多</button></div>';bindQ()}
+const $=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},
+set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const DATA={
+today:{t:'今日',brief:`昨天发货 <b>128万</b>，回款 <b class="good">96万</b>；本月少卖 <span class="num click" onclick="dlg.showModal()">12%</span>，主要是恒达少下单。今天先催恒达回款 <b class="num">42万</b>，再盯明远那单，交期只剩 2 天。`,
+kpis:[['昨日发货','128万','▲ 14% 环比','up'],['昨日回款','96万','回款率 75%','up'],['应收超期','96万','3 家超期','down'],['在产订单','37单','2 单交期告急','down']],
+bars:[62,70,58,84,76,92,128],lab:['一','二','三','四','五','六','日']},
+yesterday:{t:'昨日',brief:`昨天发货 <b>112万</b>，回款 <b class="good">88万</b>；新增订单 9 单，恒达仍未回款 <b class="num">42万</b>。`,
+kpis:[['发货','112万','▲ 6% 环比','up'],['回款','88万','回款率 79%','up'],['新增订单','9单','恒达 0 单','down'],['出勤','78人','缺勤 2 人','up']],
+bars:[55,62,70,58,84,76,112],lab:['一','二','三','四','五','六','日']},
+month:{t:'本月',brief:`本月累计发货 <b>2,146万</b>，回款 <b class="good">1,832万</b>；少卖 <span class="num click" onclick="dlg.showModal()">12%</span>，先补恒达这一块。`,
+kpis:[['累计发货','2,146万','▼ 12% 同比','down'],['累计回款','1,832万','回款率 85%','up'],['应收合计','218万','超期 96 万','down'],['毛利估算','312万','毛利率 14.5%','up']],
+bars:[420,460,510,480,540,590,640],lab:['1周','2周','3周','4周','5周','6周','7周']}};
+let cur='today';
+function show(){const d=DATA[cur];$('brief').innerHTML=d.brief;$('kpit').textContent='· '+d.t;
+$('date').textContent={today:'经营驾驶舱 · 打开就能看，不用翻表',yesterday:'昨日经营复盘',month:'本月经营总览'}[cur];
+$('kpis').innerHTML=d.kpis.map(k=>`<div class="kpi"><div class="t">${k[0]}</div><div class="v">${k[1]}</div><div class="d ${k[3]}">${k[2]}</div></div>`).join('');
+const mx=Math.max(...d.bars);
+$('bars').innerHTML=d.bars.map((v,i)=>`<i class="${i===d.bars.length-1?'hot':''}" style="height:${Math.round(v/mx*100)}%"></i>`).join('');
+$('barlab').innerHTML=d.lab.map(x=>`<span>${x}</span>`).join('');}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));
+b.classList.add('on');cur=b.dataset.d;show()});show();
+
+const items=[
+['red','交期风险','明远订单只剩 2 天，车间还差最后一道工序。建议：今天下午确认能否提前半天出货。','明远这单为什么可能拖？'],
+['red','回款超期','恒达欠 42 万，已超期 9 天。建议：先打电话确认付款日，再发对账单。','恒达这单为什么拖？'],
+['amber','异常变化','恒达本月下单从 86 万降到 61 万。建议：问清是减产还是转给同行。','哪个客户掉得最多？'],
+['amber','库存预警','产品A 成品库存积压 18 万，近两周出货放缓。建议：暂停排产，先清库存。','产品A为什么积压？'],
+['blue','人力提醒','夜班缺勤 2 人，明远订单工序排班偏紧。建议：临时调 1 人支援。','夜班人手够吗？']];
+let done={};try{done=JSON.parse(store.get('bossv6')||'{}')}catch(e){done={}}
+function render(){$('todos').innerHTML=items.map((x,i)=>
+`<div class="row"><span class="tag ${x[0]}">${x[1]}</span><div class="${done[i]?'done':''}"><span class="click" data-q="${x[3]}">${x[2]}</span>${done[i]?`<br><small>已处理 ${done[i]}</small>`:''}</div><button class="act" data-i="${i}">${done[i]?'已处理 ✓':'已处理'}</button></div>`).join('');
+$('left').textContent=items.length-Object.keys(done).length;
+document.querySelectorAll('.act').forEach(b=>b.onclick=()=>{const i=b.dataset.i;
+done[i]?delete done[i]:done[i]=new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});
+store.set('bossv6',JSON.stringify(done));render()});
+document.querySelectorAll('[data-q]').forEach(e=>e.onclick=()=>{$('ask').value=e.dataset.q;$('ask').focus()});}
+render();
+
+const debts=[['恒达汽配',42,'超期 9 天 · 上次回款 11月28日'],['明远机械',35,'超期 4 天 · 有在产订单'],['宏图贸易',28,'未超期 · 账期剩 6 天'],['佳兴零部件',19,'超期 2 天'],['其他 6 家',94,'合计']];
+$('debts').innerHTML=debts.map(d=>`<div class="debt"><div class="top"><span>${d[0]}</span><b>${d[1]}万</b></div><div class="bar"><i style="width:${Math.round(d[1]/94*100)}%"></i></div><small>${d[2]}</small></div>`).join('');
+
+const FOLLOW=['谁欠最多','哪单最急','今天先干什么'];
+function answer(q){let a;
+if(q.includes('欠')||q.includes('恒达'))a='恒达欠得最多，<b>42万</b>，超期 9 天，上次回款是 11月28日。建议今天先打电话确认付款日，再发对账单；确认不了就暂停新单排产。';
+else if(q.includes('急')||q.includes('明远')||q.includes('拖'))a='明远那单最急：交期只剩 <b>2天</b>，卡在最后一道工序，夜班还缺 2 人。建议下午盯车间确认，必要时调 1 人支援夜班。';
+else if(q.includes('卖')||q.includes('掉'))a='这周卖了 <b>486万</b>，回款 371万。本月少卖 12%，恒达掉得最多，从 86万 降到 61万；产品A 也从 72万 降到 58万。';
+else if(q.includes('补'))a='能补一部分：恒达若恢复下单约 +25万/月，明远、宏图在谈订单约 +40万；缺口还剩约 30万，建议主推产品B 给老客户。';
+else if(q.includes('积压')||q.includes('产品A'))a='产品A 出货两周放缓，成品库存积压 <b>18万</b>。建议暂停排产、先清库存，并问恒达是否减产。';
+else if(q.includes('夜班')||q.includes('人手'))a='夜班缺勤 2 人，明远订单工序偏紧。建议临时调 1 人支援，先保交期。';
+else if(q.includes('先干')||q.includes('今天'))a='今天三件事：① 催恒达 42万回款确认付款日；② 下午确认明远订单能否提前半天出货；③ 问恒达下单减少原因。';
+else a='按演示数据：这周卖了 <b>486万</b>，回款 371万；欠款最多恒达 42万；最急的是明远那单，交期剩 2 天。';
+$('answer').style.display='block';
+$('answer').innerHTML='🤖 '+a+'<div class="chips">'+FOLLOW.filter(f=>!q.includes(f)).map(f=>`<button class="chip q">${f}</button>`).join('')+'</div>';
+bindQ();}
 function bindQ(){document.querySelectorAll('.q').forEach(b=>b.onclick=()=>answer(b.textContent))}bindQ();
-$('send').onclick=()=>{if($('ask').value.trim())answer($('ask').value.trim())};$('ask').onkeydown=e=>{if(e.key==='Enter')$('send').click()};
-$('copy').onclick=async()=>{let t='老板简报：'+$('brief').innerText;try{await navigator.clipboard.writeText(t);$('copy').textContent='已复制，去微信粘贴'}catch(e){prompt('复制这段简报',t)}};
+$('send').onclick=()=>{const v=$('ask').value.trim();if(v){answer(v);$('ask').value=''}};
+$('ask').onkeydown=e=>{if(e.key==='Enter')$('send').click()};
+$('copy').onclick=async()=>{const t='老板简报：'+$('brief').innerText;
+try{await navigator.clipboard.writeText(t);$('copy').textContent='已复制，去微信粘贴'}
+catch(e){prompt('复制这段简报',t)}};
 </script></body></html>
